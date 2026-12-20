@@ -10,13 +10,14 @@ import net.minecraft.text.Text;
 import net.minecraft.text.TranslatableTextContent;
 
 public class EnderLockClient implements ClientModInitializer {
-    /** true = all item moves in the ender chest screen are blocked */
     public static boolean locked = true;
 
     public static boolean isEnderChest(Screen screen) {
-        return screen instanceof GenericContainerScreen
-                && screen.getTitle().getContent() instanceof TranslatableTextContent t
-                && t.getKey().equals("container.enderchest");
+        if (!(screen instanceof GenericContainerScreen)) return false;
+        Text title = screen.getTitle();
+        if (title.getContent() instanceof TranslatableTextContent t
+                && t.getKey().equals("container.enderchest")) return true;
+        return title.getString().toLowerCase().contains("ender chest");
     }
 
     private static Text label() {
