@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "eclock",
+	"version": "${version}",
+	"name": "ECLock",
+	"description": "Client-side toggle that blocks taking or dropping items in the ender chest screen.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/eclock/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.enderlock.EnderLockClient"
+		]
+	},
+	"mixins": [
+		"eclock.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
